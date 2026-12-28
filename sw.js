@@ -1,4 +1,4 @@
-const N='cafe-da-esquina-1',BASE=new URL('./',self.location).href,ARQ=['./','config.js','manifest.webmanifest','icone-192.png','icone-512.png'];
+const N='cafe-da-esquina-2',BASE=new URL('./',self.location).href,ARQ=['./','config.js','manifest.webmanifest','icone-192.png','icone-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(N).then(c=>c.addAll(ARQ)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(L=>Promise.all(L.filter(k=>k.startsWith('cafe-da-esquina-')&&k!==N).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
