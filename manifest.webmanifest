@@ -1,0 +1,10 @@
+{
+ "id": "./", "name": "Café da Esquina", "short_name": "Café da Esquina", "lang": "pt-BR",
+ "description": "Monte sua cafeteria, atenda os clientes e visite os vizinhos.",
+ "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#3f74a3", "theme_color": "#181b25", "categories": ["games"],
+ "icons": [
+  { "src": "icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+  { "src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+  { "src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+ ]
+}
