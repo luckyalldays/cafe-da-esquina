@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Apagar a conta do Café da Esquina</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0;background:#eef1f5;color:#1a1d26;font:17px/1.6 Ubuntu,"Trebuchet MS",sans-serif}main{max-width:640px;margin:0 auto;padding:32px 20px 60px}h1{font-size:30px;line-height:1.15}h2{font-size:20px;margin:28px 0 4px}p,li{margin:6px 0}ul{padding-left:22px}a{color:#1f6f8f}form{margin:20px 0;padding:18px;border-radius:14px;background:#fff;border:1px solid #d5dbe3}label{display:block;margin-bottom:12px;font-weight:700}input:not([type=checkbox]){display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:11px;border:1px solid #9aa5b3;border-radius:9px;font:inherit}.sim{font-weight:400}.sim input{width:20px;height:20px;vertical-align:-4px}button{width:100%;padding:13px;border:0;border-radius:10px;background:#b3261e;color:#fff;font:inherit;font-weight:700;cursor:pointer}button:disabled{opacity:.6}#r{font-weight:700;margin:10px 0 0}#r:empty{display:none}</style></head><body><main>
+<h1>Apagar a conta do Café da Esquina</h1>
+<p>Aqui você apaga a sua conta do Café da Esquina, da Flagspot, sem precisar do aplicativo.</p>
+<form id="f"><label>E-mail da conta<input id="e" type="email" autocomplete="email" required maxlength="120"></label><label>Senha<input id="s" type="password" autocomplete="current-password" required maxlength="72"></label><label class="sim"><input id="c" type="checkbox" required> Entendi que isso não tem volta</label><button id="b">Apagar minha conta</button><p id="r" role="alert"></p></form>
+<h2>O que é apagado</h2><p>Na hora: e-mail, senha, café, progresso, diamantes, pedidos, avaliações, presentes, trocas, pontos da liga, participação no clã e mensagens. Uma cópia de segurança fica guardada por até 30 dias, só para consertar defeito do jogo, e depois some sozinha.</p>
+<h2>Esqueceu a senha?</h2><p>Escreva para <a href="mailto:contato@flagspot.com.br">contato@flagspot.com.br</a> usando o e-mail da conta, com o assunto “Apagar conta”. Apagamos em até 7 dias.</p>
+<p>Veja também a <a href="privacidade.html">Política de Privacidade</a>.</p>
+<p style="margin-top:32px"><a href="./">Voltar ao jogo</a></p></main>
+<script src="config.js"></script><script>
+const $=i=>document.getElementById(i),N=window.CAFE_NUVEM;
+const pede=(u,c,t)=>fetch(N.url+u,{method:'POST',headers:{apikey:N.chave,'Content-Type':'application/json',...(t?{Authorization:'Bearer '+t}:{})},body:JSON.stringify(c)});
+$('f').addEventListener('submit',async e=>{e.preventDefault();const b=$('b'),d=x=>{$('r').textContent=x};b.disabled=true;d('Um instante…');
+ try{const r=await pede('/auth/v1/token?grant_type=password',{email:$('e').value.trim(),password:$('s').value});
+  if(!r.ok){d(r.status===429?'Muitas tentativas. Espere um minuto e tente de novo.':r.status<500?'E-mail ou senha não conferem.':'Não deu certo agora. Tente de novo daqui a pouco.');b.disabled=false;return}
+  const j=await r.json(),a=await pede('/rest/v1/rpc/apagar_conta',{},j.access_token);if(!a.ok)throw 0;
+  $('f').innerHTML='<p id="r" role="alert" style="margin:0">Pronto. A conta e o café foram apagados.</p>'
+ }catch{d('Não deu certo agora. Tente de novo daqui a pouco.');b.disabled=false}});
+</script></body></html>
